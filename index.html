@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown zur Rente</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: #1a2a6c; 
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url("person.png");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            background-attachment: fixed;
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+
+        .spacer {
+            height: 200px; 
+        }
+
+        /* Flex-Container für die Zeit-Boxen */
+        .timer-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .time-segment {
+            background: rgba(0, 0, 0, 0.6); 
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            min-width: 140px;
+            text-align: center;
+            border-bottom: 6px solid #ffd700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .number {
+            display: block;
+            font-size: 5rem; /* Etwas kleiner, damit 4 Boxen passen */
+            font-weight: bold;
+            color: #ffd700;
+            line-height: 1;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .label {
+            display: block;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .emoji {
+            margin-top: 40px;
+            font-size: 4rem;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+        }
+
+        /* Responsive für Handys */
+        @media (max-width: 600px) {
+            .number { font-size: 3rem; }
+            .time-segment { min-width: 80px; padding: 10px; }
+            .timer-container { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="spacer"></div>
+
+    <div id="timer-display"></div>
+    
+    <div class="emoji">🪓 🪵 🏖️</div>
+
+<script>
+    function updateCountdown() {
+        // Ziel: 23. März 2026 um 14:00:00 Uhr
+        const targetDate = new Date(2026, 2, 23, 14, 0, 0).getTime();
+        const now = new Date().getTime();
+        const difference = targetDate - now;
+
+        const display = document.getElementById("timer-display");
+
+        if (difference <= 0) {
+            display.innerHTML = `
+                <div class="time-segment">
+                    <span class="number">🎉</span>
+                    <span class="label">Rente!</span>
+                </div>
+            `;
+            return;
+        }
+
+        // Zeit-Berechnungen
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+        display.innerHTML = `
+            <div class="timer-container">
+                <div class="time-segment">
+                    <span class="number">${days}</span>
+                    <span class="label">Tage</span>
+                </div>
+                <div class="time-segment">
+                    <span class="number">${hours}</span>
+                    <span class="label">Std</span>
+                </div>
+                <div class="time-segment">
+                    <span class="number">${minutes}</span>
+                    <span class="label">Min</span>
+                </div>
+                <div class="time-segment">
+                    <span class="number">${seconds}</span>
+                    <span class="label">Sek</span>
+                </div>
+            </div>
+        `;
+    }
+
+    // Sofort starten und jede Sekunde aktualisieren
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
